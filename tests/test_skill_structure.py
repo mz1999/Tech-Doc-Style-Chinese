@@ -13,6 +13,15 @@ class SkillStructureTest(unittest.TestCase):
         lines = (ROOT / "SKILL.md").read_text(encoding="utf-8").splitlines()
         self.assertLessEqual(len(lines), 250)
 
+    def test_claude_code_requires_explicit_invocation(self):
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        frontmatter = skill.split("---", 2)[1]
+        self.assertIn("disable-model-invocation: true", frontmatter)
+
+    def test_codex_requires_explicit_invocation(self):
+        config = (ROOT / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        self.assertIn("policy:\n  allow_implicit_invocation: false", config)
+
     def test_local_references_from_skill_exist(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         targets = re.findall(r"\[[^]]+]\((references/[^)]+\.md)\)", skill)

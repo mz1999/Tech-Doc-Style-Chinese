@@ -155,18 +155,13 @@ cp -R ./* "$CODEX_HOME/skills/tech-doc-style-chinese/"
 test -f "$CODEX_HOME/skills/tech-doc-style-chinese/SKILL.md" && echo "installed"
 ```
 
-安装完成后，可在任务中显式调用：
+安装完成后，可在任务中主动调用：
 
 ```text
-Use $tech-doc-style-chinese to rewrite this Chinese technical copy.
+$tech-doc-style-chinese 重写这段中文技术文案，保留事实和机器可读内容。
 ```
 
-或者直接在相关任务中触发，例如：
-
-- 重写中文技术文案
-- 整理 FAQ
-- 优化 API 文档措辞
-- 优化落地页中文文案
+也可以通过 `/skills` 选择该 Skill。Codex 不会根据任务内容隐式调用它。
 
 ## 如何在 Claude Code 中使用
 
@@ -219,12 +214,11 @@ cp -R references ~/.claude/skills/tech-doc-style-chinese/
 test -f ~/.claude/skills/tech-doc-style-chinese/SKILL.md && echo "installed"
 ```
 
-Claude Code 会根据 `SKILL.md` 里的 `description` 自动判断何时调用该 Skill，无须手动触发，例如：
+Claude Code 不会根据 `description` 自动调用该 Skill。需要时使用斜杠命令主动调用：
 
-- 重写中文技术文案
-- 整理 FAQ
-- 优化 API 文档措辞
-- 优化落地页中文文案
+```text
+/tech-doc-style-chinese 重写这段中文技术文案，保留事实和机器可读内容。
+```
 
 ## 如何做项目级覆盖
 
